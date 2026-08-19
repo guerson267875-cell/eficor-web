@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EFICOR — Interceptores de grasa Inox 304</title>
+<meta name="description" content="EFICOR: trampas de grasa de acero inoxidable 304, del IG-14 al IG-60, prefabricadas y aprobadas bajo norma VMA. Listas para instalar, sin obra." />
+
+<!-- ============================================================= -->
+<!-- FUENTES OFICIALES EFICOR: Archivo (display) · Inter (texto) · -->
+<!-- IBM Plex Mono (datos técnicos)                                -->
+<!-- ============================================================= -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+/* =============================================================
+   TOKENS DE MARCA EFICOR  (Manual de Marca v1.0)
+   Acero como neutro protagonista · Azul agua como único acento
+   ============================================================= */
+:root{
+  --grafito:#1E242A;   --acero700:#3B444B;  --acero500:#5A636B;
+  --acero300:#9AA3AB;  --aqua:#0FA3C7;      --aqua-bright:#37C1E3;
+  --azul-prof:#0B6E8C; --neutro:#EDF0F2;    --blanco:#FFFFFF;
+
+  /* fondo cinematográfico oscuro (grafito profundo) */
+  --bg-0:#0B0F12; --bg-1:#12181c; --bg-2:#1b2329;
+  --cream:#EAF0F2;
+
+  --sans:'Inter',system-ui,'Segoe UI',sans-serif;
+  --display:'Archivo',system-ui,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono','Consolas',monospace;
+
+  /* logo — variante SOBRE FONDO OSCURO (del manual .on-dark) */
+  --l-ink:#EAF0F2; --l-steel:#8A939B; --l-aqua:#37C1E3;
+  --l-water:#37C1E3; --l-paper:#171C20;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg-0);
+  color:var(--cream);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ================= ESCENARIO / CAPAS ========================= */
+.stage{position:fixed;inset:0;overflow:hidden;cursor:none;}
+
+/* Capa 0 — atmósfera de fondo */
+.bg-atmos{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(120% 92% at 50% 40%, var(--bg-2) 0%, var(--bg-1) 46%, var(--bg-0) 100%);
+}
+/* halo azul agua frío detrás del producto (acento on-brand) */
+.bg-glow{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(38% 42% at 50% 48%, rgba(15,163,199,.20), rgba(15,163,199,.05) 55%, transparent 72%);
+  mix-blend-mode:screen;
+}
+/* viñeta */
+.bg-vignette{
+  position:absolute;inset:0;z-index:5;pointer-events:none;
+  background:radial-gradient(140% 130% at 50% 46%, transparent 52%, rgba(0,0,0,.55) 100%);
+}
+/* grano sutil */
+.bg-grain{
+  position:absolute;inset:-50%;z-index:6;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Capa 2 — LIENZO 3D (transparente, el producto tapa el titular) */
+#scene{position:absolute;inset:0;z-index:2;display:block;}
+
+/* Capa 3 — UI (nav, copy, datos). Contenedor transparente a clics */
+.ui{position:absolute;inset:0;z-index:4;pointer-events:none;}
+.ui a,.ui button,.ui .interactive{pointer-events:auto;}
+
+/* ---------- NAV (fija, sobre todo el documento) ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px clamp(20px,4vw,54px);gap:24px;
+  opacity:0;
+  transition:opacity .9s ease .15s,background .35s ease,padding .35s ease,border-color .35s ease;
+  border-bottom:1px solid transparent;
+}
+body.ready .nav{opacity:1;}
+.nav.scrolled{
+  background:rgba(11,15,18,.85);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  padding-top:14px;padding-bottom:14px;
+  border-bottom-color:rgba(154,163,171,.10);
+}
+.brand{display:flex;align-items:center;}
+.brand svg{width:158px;height:auto;display:block;}
+.nav-links{display:flex;gap:30px;align-items:center;}
+.nav-links a{
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;
+  color:var(--acero300);text-decoration:none;text-transform:uppercase;
+  transition:color .25s ease;
+}
+.nav-links a:hover{color:var(--cream);}
+.wa{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--aqua);color:#04222b;
+  font-family:var(--display);font-weight:700;font-size:13.5px;
+  letter-spacing:.01em;text-decoration:none;
+  padding:11px 18px;border-radius:999px;
+  box-shadow:0 6px 26px rgba(15,163,199,.28);
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.wa:hover{transform:translateY(-2px);background:var(--aqua-bright);box-shadow:0 10px 34px rgba(15,163,199,.42);}
+.wa svg{width:16px;height:16px;fill:#04222b;}
+
+/* ---------- EYEBROW + COPY (abajo-izquierda) ---------- */
+.copy{
+  position:absolute;left:clamp(20px,4vw,54px);bottom:clamp(28px,5vh,54px);
+  max-width:430px;
+}
+.eyebrow{
+  display:flex;align-items:center;gap:12px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--aqua-bright);margin-bottom:16px;
+}
+/* línea de interceptación (elemento de marca: recta, nunca onda) */
+.eyebrow .line{width:42px;height:2px;background:var(--aqua);display:inline-block;flex:none;}
+.eyebrow .count{color:var(--acero500);}
+.copy p{
+  font-size:clamp(14px,1.15vw,16.5px);line-height:1.55;
+  color:var(--acero300);margin-bottom:24px;
+}
+.copy p b{color:var(--cream);font-weight:600;}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+.btn{
+  font-family:var(--display);font-weight:700;font-size:14px;
+  text-decoration:none;padding:13px 22px;border-radius:10px;
+  display:inline-flex;align-items:center;gap:9px;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease,color .2s;
+}
+.btn-primary{background:var(--aqua);color:#04222b;box-shadow:0 8px 28px rgba(15,163,199,.3);}
+.btn-primary:hover{transform:translateY(-2px);background:var(--aqua-bright);}
+.btn-ghost{color:var(--cream);border:1px solid rgba(154,163,171,.4);}
+.btn-ghost:hover{border-color:var(--cream);transform:translateY(-2px);}
+
+/* ---------- PLACA DE DATOS (abajo-derecha, monoespaciada) ---------- */
+.specs{
+  position:absolute;right:clamp(20px,4vw,54px);bottom:clamp(28px,5vh,54px);
+  font-family:var(--mono);text-align:right;
+  border-right:2px solid var(--aqua);padding-right:18px;
+}
+.specs .row{
+  display:flex;justify-content:flex-end;gap:16px;align-items:baseline;
+  padding:5px 0;
+}
+.specs .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--acero500);}
+.specs .v{font-size:14px;color:var(--cream);min-width:120px;text-align:right;}
+.specs .v em{color:var(--aqua-bright);font-style:normal;}
+
+/* ---------- HINT / CURSOR "GIRAR" ---------- */
+.cursor{
+  position:fixed;top:0;left:0;z-index:30;
+  width:58px;height:58px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1px;
+  background:rgba(18,24,28,.42);border:1px solid rgba(234,240,242,.28);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--cream);
+  transform:translate(-50%,-50%) scale(.5);opacity:0;
+  transition:opacity .25s ease,transform .18s cubic-bezier(.22,1,.36,1);
+  pointer-events:none;
+}
+.cursor .ring{font-size:15px;line-height:1;color:var(--aqua-bright);}
+.stage.ready .cursor.show{opacity:1;transform:translate(-50%,-50%) scale(1);}
+.stage .cursor.drag{transform:translate(-50%,-50%) scale(.84);background:rgba(15,163,199,.22);border-color:var(--aqua-bright);}
+
+/* ---------- FLECHAS · CAMBIO DE PRODUCTO ---------- */
+.arrow{
+  position:absolute;top:calc(50% - 28px);z-index:4;
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(18,24,28,.42);border:1px solid rgba(154,163,171,.35);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  color:var(--acero300);cursor:pointer;opacity:0;
+  transition:border-color .25s ease,color .25s ease,background .25s ease,transform .2s ease,opacity .9s ease;
+}
+.stage.ready .arrow{opacity:1;}
+.arrow.prev{left:clamp(14px,3vw,48px);}
+.arrow.next{right:clamp(14px,3vw,48px);}
+.arrow svg{width:22px;height:22px;display:block;}
+.arrow:hover{border-color:var(--aqua-bright);color:var(--aqua-bright);background:rgba(15,163,199,.14);}
+.arrow:active{transform:scale(.9);}
+.arrow:focus-visible{outline:2px solid var(--aqua-bright);outline-offset:3px;}
+
+/* ---------- CUE DE SCROLL (invita a desarmar el equipo) ---------- */
+.scroll-cue{
+  position:absolute;left:50%;bottom:clamp(28px,5vh,54px);transform:translateX(-50%);
+  display:flex;align-items:center;gap:9px;z-index:4;
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--acero300);opacity:0;transition:opacity .6s ease;pointer-events:none;
+}
+.stage.ready .scroll-cue{opacity:1;}
+.stage.ready .scroll-cue.hide{opacity:0;}
+.scroll-cue .chev{color:var(--aqua-bright);animation:cueBob 1.6s ease-in-out infinite;}
+@keyframes cueBob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* pista fija para touch */
+.touch-hint{
+  position:absolute;left:50%;top:64%;transform:translateX(-50%);
+  display:none;align-items:center;gap:8px;z-index:4;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--acero300);background:rgba(18,24,28,.5);
+  border:1px solid rgba(154,163,171,.25);border-radius:999px;padding:8px 15px;
+}
+
+/* ---------- LOADER ---------- */
+.loader{
+  position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+  background:var(--bg-0);transition:opacity .7s ease;
+}
+.loader.hide{opacity:0;pointer-events:none;}
+.loader .lwrap{display:flex;flex-direction:column;align-items:center;gap:16px;}
+.loader .bar{width:180px;height:2px;background:rgba(154,163,171,.18);overflow:hidden;border-radius:2px;}
+.loader .bar i{display:block;height:100%;width:40%;background:var(--aqua);animation:load 1.1s ease-in-out infinite;}
+.loader .ltxt{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--acero500);}
+@keyframes load{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+
+/* ---------- REVEAL AL CARGAR ---------- */
+.reveal{opacity:0;transform:translateY(14px);}
+.stage.ready .reveal{opacity:1;transform:none;transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1);}
+.stage.ready .reveal.d1{transition-delay:.15s}
+.stage.ready .reveal.d2{transition-delay:.3s}
+.stage.ready .reveal.d3{transition-delay:.45s}
+
+/* ---------- FALLBACK sin WebGL ---------- */
+.nofx{position:absolute;inset:0;z-index:3;display:none;align-items:center;justify-content:center;color:var(--acero300);font-family:var(--mono);font-size:13px;}
+.stage.no3d .nofx{display:flex;}
+
+/* ============================================================
+   CONTENIDO DESPLAZABLE — se desliza SOBRE el hero fijo
+   ============================================================ */
+.scroll-space{height:260vh;pointer-events:none;}   /* recorrido del desarmado 3D */
+.content{position:relative;z-index:10;background:var(--bg-0);}
+.content::before{
+  content:'';display:block;height:1px;
+  background:linear-gradient(90deg,transparent 8%,rgba(55,193,227,.55),transparent 92%);
+}
+.content section{
+  max-width:1180px;margin:0 auto;
+  padding:clamp(56px,9vh,104px) clamp(20px,5vw,60px);
+  scroll-margin-top:84px;
+}
+.sec-eyebrow{
+  display:flex;align-items:center;gap:12px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--aqua-bright);margin-bottom:18px;
+}
+.sec-eyebrow .line{width:42px;height:2px;background:var(--aqua);flex:none;}
+.content h2{
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(26px,3.4vw,44px);line-height:1.08;letter-spacing:-.02em;
+  color:var(--cream);margin-bottom:22px;max-width:26ch;
+}
+.content p{
+  font-size:clamp(14.5px,1.15vw,17px);line-height:1.65;
+  color:var(--acero300);max-width:640px;margin-bottom:14px;
+}
+.content p b{color:var(--cream);font-weight:600;}
+.punch{
+  font-family:var(--display);font-weight:700;color:var(--cream);
+  font-size:clamp(17px,1.6vw,22px);margin-top:10px;
+}
+
+/* franja de confianza */
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.t-item{border:1px solid rgba(154,163,171,.16);border-radius:14px;padding:22px 24px;background:var(--bg-1);}
+.t-item h3{font-family:var(--display);font-weight:700;font-size:16.5px;color:var(--cream);margin-bottom:6px;}
+.t-item p{font-size:14px;margin:0;}
+
+/* tarjetas de producto */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:34px;}
+.card{
+  border:1px solid rgba(154,163,171,.16);border-radius:16px;padding:22px;
+  background:var(--bg-1);display:flex;flex-direction:column;gap:14px;
+  transition:border-color .25s ease,transform .25s ease;
+}
+.card:hover{border-color:rgba(55,193,227,.55);transform:translateY(-3px);}
+.card.star{border-color:var(--aqua);box-shadow:0 10px 40px rgba(15,163,199,.10);}
+.c-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.c-model{font-family:var(--display);font-weight:800;font-size:22px;color:var(--cream);}
+.c-flag{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:#04222b;background:var(--aqua);border-radius:999px;padding:4px 9px;white-space:nowrap;
+}
+.c-specs{display:grid;gap:5px;font-family:var(--mono);}
+.c-specs>div{display:flex;justify-content:space-between;gap:10px;}
+.c-specs dt{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--acero500);}
+.c-specs dd{font-size:12.5px;color:var(--cream);}
+.c-rec{font-size:13px;line-height:1.5;color:var(--acero300);margin:0;flex:1;}
+.c-cta{font-family:var(--display);font-weight:700;font-size:13.5px;color:var(--aqua-bright);text-decoration:none;}
+.c-cta:hover{color:var(--cream);}
+
+/* contacto + footer */
+#contacto{text-align:center;}
+#contacto .sec-eyebrow{justify-content:center;}
+#contacto h2,#contacto p{margin-left:auto;margin-right:auto;}
+#contacto .btn{margin-top:18px;}
+.foot{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  max-width:1180px;margin:0 auto;
+  padding:26px clamp(20px,5vw,60px) 40px;
+  border-top:1px solid rgba(154,163,171,.12);
+}
+.foot svg{width:132px;height:auto;}
+.foot span{font-family:var(--mono);font-size:11px;color:var(--acero500);letter-spacing:.04em;}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:920px){
+  .nav-links{display:none;}
+  .specs{display:none;}
+  .copy{max-width:none;right:clamp(20px,4vw,54px);}
+  .scroll-cue{display:none;}
+  .trust{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .brand svg{width:128px;}
+  .arrow{width:46px;height:46px;top:calc(50% - 23px);}
+}
+
+/* Accesibilidad: sin movimiento */
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1!important;transform:none!important;transition:none!important;}
+  .arrow{opacity:1!important;}
+  .scroll-cue .chev{animation:none;}
+  .loader .bar i{animation:none;width:100%;}
+  html{scroll-behavior:auto;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================= -->
+<!-- DEFINICIÓN DEL LOGO OFICIAL EFICOR (símbolo = corte técnico   -->
+<!-- del interceptor: entrada · mamparas · nivel de agua · salida) -->
+<!-- Tomado del Manual de Marca EFICOR v1.0                        -->
+<!-- ============================================================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="clipTank"><rect x="18" y="41" width="84" height="60" rx="9"/></clipPath>
+  <symbol id="ic" viewBox="0 0 120 120">
+    <rect x="28" y="28" width="14" height="15" rx="2.5" fill="var(--l-steel)" stroke="var(--l-ink)" stroke-width="3.2"/>
+    <rect x="99" y="76" width="17" height="13" rx="2.5" fill="var(--l-steel)" stroke="var(--l-ink)" stroke-width="3.2"/>
+    <rect x="18" y="41" width="84" height="60" rx="9" fill="var(--l-paper)"/>
+    <g clip-path="url(#clipTank)"><rect x="18" y="67" width="84" height="36" fill="var(--l-water)" opacity="0.85"/></g>
+    <line x1="22" y1="67" x2="98" y2="67" stroke="var(--l-ink)" stroke-width="3" stroke-linecap="round"/>
+    <rect x="46" y="41" width="7" height="40" fill="var(--l-ink)"/>
+    <rect x="70" y="59" width="7" height="42" fill="var(--l-ink)"/>
+    <rect x="18" y="41" width="84" height="60" rx="9" fill="none" stroke="var(--l-ink)" stroke-width="5.2"/>
+  </symbol>
+  <symbol id="lockH" viewBox="0 0 470 132">
+    <use href="#ic" x="2" y="6" width="120" height="120"/>
+    <text x="146" y="66" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="49" letter-spacing="3" fill="var(--l-ink)">EFICOR</text>
+    <line x1="147" y1="82" x2="452" y2="82" stroke="var(--l-steel)" stroke-width="1.6"/>
+    <text x="148" y="103" font-family="IBM Plex Mono,monospace" font-weight="500" font-size="13" letter-spacing="3.1" fill="var(--l-steel)">INTERCEPTORES DE GRASA · INOX 304</text>
+  </symbol>
+</defs></svg>
+
+<!-- ============ NAV FIJA — funciona con anclas a las secciones ============ -->
+<nav class="nav" id="topNav">
+  <a class="brand interactive" href="#inicio" aria-label="EFICOR inicio">
+    <svg viewBox="0 0 470 132" role="img" aria-label="Logotipo EFICOR"><use href="#lockH" width="470" height="132"/></svg>
+  </a>
+  <div class="nav-links">
+    <a href="#inicio">Inicio</a>
+    <a href="#productos">Productos</a>
+    <a href="#vma">Normativa VMA</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <a class="wa interactive" href="https://wa.me/51900000000?text=Hola%2C%20quiero%20cotizar%20una%20trampa%20de%20grasa%20EFICOR" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4zm-2.6 4.3c-.2 0-.5.1-.7.4-.3.3-1 .9-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.2 2.4.9 2.9.7 3.4.7.5-.1 1.6-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3-.3-.2-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-.3-.2-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.8-.1-.3 0-.4.1-.6l.4-.5c.2-.1.2-.3.3-.4.1-.2 0-.4 0-.5 0-.2-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.4z"/></svg>
+    Cotizar
+  </a>
+</nav>
+
+<main class="stage" id="stage">
+
+  <div class="bg-atmos"></div>
+  <div class="bg-glow"></div>
+
+  <!-- SECTION: escena 3D del producto (línea IG — cambia con las flechas) -->
+  <canvas id="scene" aria-label="Modelo 3D del interceptor de grasa EFICOR IG-32, arrastra para rotar"></canvas>
+  <div class="nofx">WebGL no disponible — el modelo 3D interactivo requiere un navegador con aceleración gráfica.</div>
+
+  <div class="bg-vignette"></div>
+  <div class="bg-grain"></div>
+
+  <!-- SECTION: pista touch -->
+  <div class="touch-hint" id="touchHint"><span style="color:var(--aqua-bright)">⟳</span> Arrastra para rotar</div>
+
+  <!-- ================= UI ================= -->
+  <div class="ui">
+
+    <!-- SECTION: flechas de cambio de producto (anterior / siguiente) -->
+    <button class="arrow prev" id="prevBtn" type="button" aria-label="Producto anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="arrow next" id="nextBtn" type="button" aria-label="Producto siguiente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+
+    <!-- COPY -->
+    <div class="copy reveal d2">
+      <div class="eyebrow"><span class="line"></span><span id="eyebrowTxt">Interceptor de grasa · IG-32</span><span class="count" id="prodCount">03/05</span></div>
+      <p><b>Acero inoxidable 304</b>, aprobada bajo <b>norma VMA</b> y <b>certificada por ingenieros sanitarios</b>. La dimensionamos para tu cocina, la instalamos y respondemos por ella.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary interactive" id="ctaWa" href="https://wa.me/51900000000?text=Hola%2C%20quiero%20cotizar%20una%20IG-32" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+        <a class="btn btn-ghost interactive" href="#productos">Ver ficha técnica</a>
+      </div>
+    </div>
+
+    <!-- PLACA DE DATOS -->
+    <div class="specs reveal d3" id="specsBox" aria-live="polite" aria-label="Datos técnicos IG-32">
+      <div class="row"><span class="k">Modelo</span><span class="v"><em id="spModelo">IG-32</em></span></div>
+      <div class="row"><span class="k">Caudal</span><span class="v" id="spCaudal">70 lts/min</span></div>
+      <div class="row"><span class="k">Capacidad</span><span class="v" id="spCap">25 kg</span></div>
+      <div class="row"><span class="k">Medidas</span><span class="v" id="spMed">75×40×32 cm</span></div>
+      <div class="row"><span class="k">Conexión</span><span class="v" id="spConn">2"</span></div>
+      <div class="row"><span class="k">Material</span><span class="v">Inox 304</span></div>
+      <div class="row"><span class="k">Norma</span><span class="v"><em>VMA</em></span></div>
+    </div>
+
+    <!-- SECTION: cue de scroll — invita a desarmar el equipo -->
+    <div class="scroll-cue" id="scrollCue"><span class="chev">▼</span>Desliza — mira el interior</div>
+
+  </div>
+
+  <!-- CURSOR PERSONALIZADO "GIRAR" -->
+  <div class="cursor" id="cursor"><span class="ring">⟳</span>Girar</div>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="lwrap">
+      <svg viewBox="0 0 470 132" style="width:150px" aria-hidden="true"><use href="#lockH" width="470" height="132"/></svg>
+      <div class="bar"><i></i></div>
+      <div class="ltxt">Cargando modelo 3D</div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ============ RECORRIDO DE SCROLL DEL HERO (desarmado 3D) ============ -->
+<div class="scroll-space" id="inicio" aria-hidden="true"></div>
+
+<!-- ============ CONTENIDO — se desliza sobre el hero ============ -->
+<div class="content">
+
+  <!-- SECTION: franja de confianza -->
+  <section id="respaldo">
+    <div class="trust">
+      <div class="t-item"><h3>Ingeniero sanitario colegiado</h3><p>Dimensiona y firma tu certificado.</p></div>
+      <div class="t-item"><h3>Instalación propia</h3><p>Maestro en acero inoxidable, no tercerizamos.</p></div>
+      <div class="t-item"><h3>Garantía local</h3><p>Producto y servicio, con nombre y teléfono.</p></div>
+    </div>
+  </section>
+
+  <!-- SECTION: quién responde (el corazón de la web) -->
+  <section id="respuesta">
+    <div class="sec-eyebrow"><span class="line"></span>El respaldo</div>
+    <h2>¿Quién responde por tu trampa de grasa?</h2>
+    <p>Comprar una trampa de grasa es fácil. Hay decenas en internet.</p>
+    <p>La pregunta es otra: <b>cuando venga la fiscalización y pida el certificado, ¿quién lo firmó? Y cuando la trampa falle un viernes a las 8 de la noche, ¿a quién llamas?</b></p>
+    <p>En EFICOR somos ingenieros sanitarios. Dimensionamos el equipo según el caudal real de tu cocina — ni de menos, que te colapsa; ni de más, que te cobran de más. Firmamos el certificado. Lo instalamos con nuestro propio maestro en acero inoxidable. Y respondemos por el producto y por el servicio.</p>
+    <p class="punch">No vendemos fierro. Vendemos que el problema deje de ser tuyo.</p>
+  </section>
+
+  <!-- SECTION: productos -->
+  <section id="productos">
+    <div class="sec-eyebrow"><span class="line"></span>Productos · Línea IG</div>
+    <h2>No elijas al azar. El modelo depende del caudal de tu cocina.</h2>
+    <p>Un café con un lavadero de una poza no necesita lo mismo que un comedor industrial. Elegir de menos te colapsa el equipo en semanas; elegir de más es plata tirada. <b>Dinos cómo es tu cocina y te decimos cuál va.</b></p>
+    <div class="cards">
+      <article class="card">
+        <div class="c-head"><span class="c-model">IG-14</span></div>
+        <dl class="c-specs">
+          <div><dt>Caudal</dt><dd>30 lts/min</dd></div>
+          <div><dt>Capacidad</dt><dd>12 kg</dd></div>
+          <div><dt>Medidas</dt><dd>40×30×30 cm</dd></div>
+          <div><dt>Conexión</dt><dd>2"</dd></div>
+        </dl>
+        <p class="c-rec">Cafetería, panadería, cocina pequeña · 1 lavadero de 1 poza</p>
+        <a class="c-cta" href="https://wa.me/51900000000?text=Hola%2C%20quiero%20cotizar%20una%20IG-14" target="_blank" rel="noopener">Cotizar →</a>
+      </article>
+      <article class="card">
+        <div class="c-head"><span class="c-model">IG-20</span></div>
+        <dl class="c-specs">
+          <div><dt>Caudal</dt><dd>45 lts/min</dd></div>
+          <div><dt>Capacidad</dt><dd>18 kg</dd></div>
+          <div><dt>Medidas</dt><dd>55×35×32 cm</dd></div>
+          <div><dt>Conexión</dt><dd>2"</dd></div>
+        </dl>
+        <p class="c-rec">Restaurante mediano · lavadero de 1–2 pozas</p>
+        <a class="c-cta" href="https://wa.me/51900000000?text=Hola%2C%20quiero%20cotizar%20una%20IG-20" target="_blank" rel="noopener">Cotizar →</a>
+      </article>
+      <article class="card star">
+        <div class="c-head"><span class="c-model">IG-32</span><span class="c-flag">El más pedido</span></div>
+        <dl class="c-specs">
+          <div><dt>Caudal</dt><dd>70 lts/min</dd></div>
+          <div><dt>Capacidad</dt><dd>25 kg</dd></div>
+          <div><dt>Medidas</dt><dd>75×40×32 cm</dd></div>
+          <div><dt>Conexión</dt><dd>2"</dd></div>
+        </dl>
+        <p class="c-rec">Restaurante con alto volumen · lavadero de 2 pozas</p>
+        <a class="c-cta" href="https://wa.me/51900000000?text=Hola%2C%20quiero%20cotizar%20una%20IG-32" target="_blank" rel="noopener">Cotizar →</a>
+      </article>
+      <article class="card">
+        <div class="c-head"><span class="c-model">IG-40</span></div>
+        <dl class="c-specs">
+          <div><dt>Caudal</dt><dd>90 lts/min</dd></div>
+          <div><dt>Capacidad</dt><dd>36 kg</dd></div>
+          <div><dt>Medidas</dt><dd>80×53×53 cm</dd></div>
+          <div><dt>Conexión</dt><dd>4"</dd></div>
+        </dl>
+        <p class="c-rec">Hotel, comedor institucional</p>
+        <a class="c-cta" href="https://wa.me/51900000000?text=Hola%2C%20quiero%20cotizar%20una%20IG-40" target="_blank" rel="noopener">Cotizar →</a>
+      </article>
+      <article class="card">
+        <div class="c-head"><span class="c-model">IG-60</span></div>
+        <dl class="c-specs">
+          <div><dt>Caudal</dt><dd>150 lts/min</dd></div>
+          <div><dt>Capacidad</dt><dd>95 kg</dd></div>
+          <div><dt>Medidas</dt><dd>150×80×100 cm</dd></div>
+          <div><dt>Conexión</dt><dd>4"</dd></div>
+        </dl>
+        <p class="c-rec">Comedor industrial, plaza de comidas, hospital</p>
+        <a class="c-cta" href="https://wa.me/51900000000?text=Hola%2C%20quiero%20cotizar%20una%20IG-60" target="_blank" rel="noopener">Cotizar →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION: normativa VMA -->
+  <section id="vma">
+    <div class="sec-eyebrow"><span class="line"></span>Normativa</div>
+    <h2>Qué es la norma VMA y por qué te afecta</h2>
+    <p>Los Valores Máximos Admisibles regulan qué puede descargar tu local al alcantarillado. Si tu cocina manda grasa al desagüe, estás fuera de norma — y eso se traduce en observaciones, multas y, en el peor caso, corte del servicio.</p>
+    <p>Una trampa de grasa correctamente dimensionada e instalada te pone en regla. <b>El certificado firmado por un ingeniero sanitario es lo que lo demuestra.</b></p>
+  </section>
+
+  <!-- SECTION: contacto -->
+  <section id="contacto">
+    <div class="sec-eyebrow"><span class="line"></span>Contacto</div>
+    <h2>Cuéntanos cómo es tu cocina y te decimos qué necesitas.</h2>
+    <p>Sin compromiso. Te respondemos con el modelo que corresponde, el precio y el plazo.</p>
+    <a class="btn btn-primary" href="https://wa.me/51900000000?text=Hola%2C%20quiero%20cotizar%20una%20trampa%20de%20grasa%20EFICOR" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+  </section>
+
+  <footer class="foot">
+    <svg viewBox="0 0 470 132" aria-hidden="true"><use href="#lockH" width="470" height="132"/></svg>
+    <span>© 2026 EFICOR — Interceptores de grasa · Acero inoxidable 304</span>
+  </footer>
+
+</div>
+
+<!-- ============================================================= -->
+<!-- MOTOR 3D — three.js (modelos procedurales de la línea IG)     -->
+<!-- ============================================================= -->
+<script type="importmap">
+{
+  "imports":{
+    "three":"https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const stage   = document.getElementById('stage');
+const canvas  = document.getElementById('scene');
+const loader  = document.getElementById('loader');
+const cursor  = document.getElementById('cursor');
+const touchHint = document.getElementById('touchHint');
+const reduce  = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const isTouch = matchMedia('(pointer:coarse)').matches;
+
+/* ============ CATÁLOGO DE PRODUCTOS (línea IG) ============ */
+/* dims = [largo, ancho, alto] en cm — definen la proporción real del modelo 3D */
+const PRODUCTS=[
+  {id:'IG-14', caudal:'30 lts/min',  cap:'12 kg', med:'40×30×30 cm',   conn:'2"', dims:[40,30,30]},
+  {id:'IG-20', caudal:'45 lts/min',  cap:'18 kg', med:'55×35×32 cm',   conn:'2"', dims:[55,35,32]},
+  {id:'IG-32', caudal:'70 lts/min',  cap:'25 kg', med:'75×40×32 cm',   conn:'2"', dims:[75,40,32]},
+  {id:'IG-40', caudal:'90 lts/min',  cap:'36 kg', med:'80×53×53 cm',   conn:'4"', dims:[80,53,53]},
+  {id:'IG-60', caudal:'150 lts/min', cap:'95 kg', med:'150×80×100 cm', conn:'4"', dims:[150,80,100]}
+];
+let current=2;      // arranca en el producto estrella: IG-32
+let swap3d=null;    // lo llena boot() cuando la escena 3D está lista
+
+const pad2=n=>String(n).padStart(2,'0');
+function applyProduct(){
+  const p=PRODUCTS[current];
+  document.getElementById('eyebrowTxt').textContent=`Interceptor de grasa · ${p.id}`;
+  document.getElementById('prodCount').textContent=`${pad2(current+1)}/${pad2(PRODUCTS.length)}`;
+  document.getElementById('spModelo').textContent=p.id;
+  document.getElementById('spCaudal').textContent=p.caudal;
+  document.getElementById('spCap').textContent=p.cap;
+  document.getElementById('spMed').textContent=p.med;
+  document.getElementById('spConn').textContent=p.conn;
+  document.getElementById('ctaWa').href='https://wa.me/51900000000?text='+encodeURIComponent(`Hola, quiero cotizar una ${p.id}`);
+  document.getElementById('specsBox').setAttribute('aria-label',`Datos técnicos ${p.id}`);
+  canvas.setAttribute('aria-label',`Modelo 3D del interceptor de grasa EFICOR ${p.id}, arrastra para rotar`);
+  if(swap3d) swap3d(p);
+}
+function step(d){ current=(current+d+PRODUCTS.length)%PRODUCTS.length; applyProduct(); }
+document.getElementById('prevBtn').addEventListener('click',()=>step(-1));
+document.getElementById('nextBtn').addEventListener('click',()=>step(1));
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft') step(-1);
+  else if(e.key==='ArrowRight') step(1);
+});
+
+/* -- comprobación WebGL -- */
+function webglOK(){ try{ const c=document.createElement('canvas');
+  return !!(window.WebGLRenderingContext && (c.getContext('webgl2')||c.getContext('webgl'))); }
+  catch(e){ return false; } }
+
+if(!webglOK()){
+  stage.classList.add('no3d');
+  loader.classList.add('hide');
+  ready();
+} else {
+  boot();
+}
+
+function ready(){
+  stage.classList.add('ready');
+  document.body.classList.add('ready');   // revela la nav fija
+  if(isTouch) touchHint.style.display='flex';
+}
+
+/* ============ SCROLL: estado de la nav + cue del hero ============ */
+const topNav=document.getElementById('topNav');
+const scrollCue=document.getElementById('scrollCue');
+addEventListener('scroll',()=>{
+  topNav.classList.toggle('scrolled', scrollY>24);
+  scrollCue.classList.toggle('hide', scrollY>40);
+},{passive:true});
+
+function boot(){
+  const renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setSize(innerWidth,innerHeight);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.02;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  const scene = new THREE.Scene();
+
+  /* entorno de estudio procedural → reflejos reales sobre el acero */
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.035).texture;
+
+  const camera = new THREE.PerspectiveCamera(34, innerWidth/innerHeight, 0.1, 100);
+  camera.position.set(2.5, 1.55, 4.0);
+
+  /* ---------- LUCES ---------- */
+  const key = new THREE.DirectionalLight(0xffffff, 2.6);
+  key.position.set(3.4, 5.2, 3.0); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x37C1E3, 1.5);   // rim azul agua (marca)
+  rim.position.set(-4.0, 2.2, -3.2); scene.add(rim);
+  const fill = new THREE.DirectionalLight(0x9AA3AB, 0.5);
+  fill.position.set(-2.0, 1.0, 3.0); scene.add(fill);
+  scene.add(new THREE.AmbientLight(0x20262B, 0.4));
+
+  /* ---------- MATERIALES ---------- */
+  const steel = new THREE.MeshPhysicalMaterial({
+    color:0xc2c8cc, metalness:1.0, roughness:0.34,
+    envMapIntensity:1.15
+  });
+  if('anisotropy' in steel){ steel.anisotropy = 0.55; steel.anisotropyRotation = Math.PI/2; } // cepillado
+  const steelLid = new THREE.MeshPhysicalMaterial({
+    color:0xccd2d6, metalness:1.0, roughness:0.20, envMapIntensity:1.3
+  });
+  const dark = new THREE.MeshStandardMaterial({ color:0x20262B, metalness:0.2, roughness:0.85 });
+  const engrave = new THREE.MeshStandardMaterial({ color:0x11171A, metalness:0.4, roughness:0.6 });
+  // agua interior (azul agua de marca, translúcida)
+  const water = new THREE.MeshPhysicalMaterial({
+    color:0x0FA3C7, transparent:true, opacity:0.45,
+    roughness:0.12, metalness:0.0, envMapIntensity:0.6
+  });
+
+  /* ---------- MODELO PARAMÉTRICO DE LA LÍNEA IG ---------- */
+  /* Mismo lenguaje formal para todos (tanque + tapa + broche + puertos +
+     flecha + patas); las medidas reales de catálogo dan la proporción. */
+  const K=0.032;          // 1 cm → 0.032 unidades de escena (calibrado con el IG-32)
+  const SHADOW_Y=-0.62;   // plano de suelo fijo para todos los modelos
+
+  function buildTrap(p){
+    let bodyW=p.dims[0]*K, bodyD=p.dims[1]*K, bodyH=p.dims[2]*K;
+    // los modelos grandes se reencuadran a cámara conservando su proporción real
+    const fit=Math.min(1, 2.55/bodyW, 1.55/bodyH, 1.45/bodyD);
+    bodyW*=fit; bodyH*=fit; bodyD*=fit;
+    const pr=(p.conn==='4"'?0.165:0.115)*Math.max(fit,0.8);  // radio del puerto según conexión
+
+    const g=new THREE.Group();
+
+    /* materiales propios de la carcasa: el scroll los vuelve "fantasma"
+       para revelar el interior sin romper la silueta aprobada */
+    const shellMat=steel.clone();   shellMat.userData.own=true;
+    const claspMat=dark.clone();    claspMat.userData.own=true;
+    const haspMat=steelLid.clone(); haspMat.userData.own=true;
+    const arrowMat=engrave.clone(); arrowMat.userData.own=true;
+
+    // cuerpo (tanque)
+    const body=new THREE.Mesh(new RoundedBoxGeometry(bodyW,bodyH,bodyD,5,0.05), shellMat);
+    body.renderOrder=2; g.add(body);
+
+    // tapa con voladizo (se levanta con el scroll)
+    const lid = new THREE.Mesh(new RoundedBoxGeometry(bodyW+0.10,0.07,bodyD+0.10,4,0.03), steelLid);
+    lid.position.y = bodyH/2 + 0.035; g.add(lid);
+
+    // faldón fino bajo la tapa
+    const skirt = new THREE.Mesh(new RoundedBoxGeometry(bodyW+0.02,0.06,bodyD+0.02,3,0.02), shellMat);
+    skirt.renderOrder=2; skirt.position.y = bodyH/2 - 0.02; g.add(skirt);
+
+    // broche / gancho al frente
+    const clasp = new THREE.Mesh(new RoundedBoxGeometry(0.16,0.20,0.05,3,0.02), claspMat);
+    clasp.position.set(0.0, bodyH/2-0.16, bodyD/2+0.02); g.add(clasp);
+    const hasp = new THREE.Mesh(new THREE.BoxGeometry(0.05,0.16,0.02), haspMat);
+    hasp.position.set(0.0, bodyH/2-0.10, bodyD/2+0.055); g.add(hasp);
+
+    // puertos roscados (entrada izq. / salida der.)
+    function port(x,y){
+      const pg=new THREE.Group();
+      const cyl=new THREE.Mesh(new THREE.CylinderGeometry(pr,pr,0.20,28), steel);
+      cyl.rotation.z=Math.PI/2; pg.add(cyl);
+      const flange=new THREE.Mesh(new THREE.TorusGeometry(pr+0.005,0.028,12,28), steelLid);
+      flange.rotation.y=Math.PI/2; pg.add(flange);
+      const mouth=new THREE.Mesh(new THREE.CircleGeometry(pr*0.77,26), engrave);
+      mouth.rotation.y=Math.PI/2; mouth.position.x = x>0?0.1:-0.1; pg.add(mouth);
+      pg.position.set(x,y,0); return pg;
+    }
+    const portL=port(-(bodyW/2+0.08), bodyH*0.196); g.add(portL);
+    const portR=port( (bodyW/2+0.08), bodyH*0.02);  g.add(portR);
+
+    // patas
+    const footG=new THREE.CylinderGeometry(0.075,0.085,0.11,16);
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz])=>{
+      const f=new THREE.Mesh(footG,dark);
+      f.position.set(sx*(bodyW/2-0.18), -bodyH/2-0.05, sz*(bodyD/2-0.16));
+      g.add(f);
+    });
+
+    // flecha de flujo grabada al frente (recta, un solo tono — elemento de marca)
+    const aShape=new THREE.Shape();
+    aShape.moveTo(-0.26,-0.05); aShape.lineTo(0.06,-0.05); aShape.lineTo(0.06,-0.12);
+    aShape.lineTo(0.28,0.0);   aShape.lineTo(0.06,0.12);  aShape.lineTo(0.06,0.05);
+    aShape.lineTo(-0.26,0.05); aShape.lineTo(-0.26,-0.05);
+    const arrow=new THREE.Mesh(new THREE.ExtrudeGeometry(aShape,{depth:0.015,bevelEnabled:false}), arrowMat);
+    arrow.position.set(-0.15,-0.02,bodyD/2+0.001); g.add(arrow);
+
+    /* interior técnico — el corte del logo en 3D: mamparas + nivel de agua.
+       Solo se ve cuando el scroll vuelve fantasma la carcasa. */
+    const interior=new THREE.Group();
+    const wH=bodyH*0.52;
+    const waterMesh=new THREE.Mesh(new THREE.BoxGeometry(bodyW-0.14,wH,bodyD-0.14), water);
+    waterMesh.position.y=-bodyH/2+0.05+wH/2; waterMesh.renderOrder=1; interior.add(waterMesh);
+    // mampara 1: cuelga desde arriba (lado de entrada)
+    const baf1=new THREE.Mesh(new THREE.BoxGeometry(0.035,bodyH*0.72,bodyD-0.18), steelLid);
+    baf1.position.set(-bodyW*0.125, bodyH/2-0.03-bodyH*0.36, 0); interior.add(baf1);
+    // mampara 2: sube desde el fondo (lado de salida)
+    const baf2=new THREE.Mesh(new THREE.BoxGeometry(0.035,bodyH*0.70,bodyD-0.18), steelLid);
+    baf2.position.set(bodyW*0.16, -bodyH/2+0.03+bodyH*0.35, 0); interior.add(baf2);
+    interior.visible=false;
+    g.add(interior);
+
+    g.position.y = bodyH/2 - 0.46;   // la base descansa siempre sobre el mismo suelo
+    g.userData = {
+      bodyW,bodyH,bodyD,
+      lid, lidY:lid.position.y,
+      portL, portR, portX:bodyW/2+0.08,
+      shellMat, fadeMats:[claspMat,haspMat,arrowMat],
+      interior
+    };
+    return g;
+  }
+
+  // sombra de contacto (plano con degradado radial, fijo al suelo)
+  const shCan=document.createElement('canvas'); shCan.width=shCan.height=256;
+  const sx=shCan.getContext('2d');
+  const grd=sx.createRadialGradient(128,128,10,128,128,128);
+  grd.addColorStop(0,'rgba(0,0,0,.55)'); grd.addColorStop(.6,'rgba(0,0,0,.22)'); grd.addColorStop(1,'rgba(0,0,0,0)');
+  sx.fillStyle=grd; sx.fillRect(0,0,256,256);
+  const shTex=new THREE.CanvasTexture(shCan);
+  const shadow=new THREE.Mesh(
+    new THREE.PlaneGeometry(4.2,3.0),
+    new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false})
+  );
+  shadow.rotation.x=-Math.PI/2; shadow.position.y=SHADOW_Y; scene.add(shadow);
+
+  /* cambio de producto: desmonta el modelo actual y construye el nuevo */
+  let trap=null;
+  function setModel(p){
+    if(trap){ scene.remove(trap); trap.traverse(o=>{
+      if(o.geometry) o.geometry.dispose();
+      if(o.material && o.material.userData && o.material.userData.own) o.material.dispose();
+    }); }
+    trap=buildTrap(p);
+    if(!reduce) trap.scale.setScalar(0.84);   // pop de entrada al cambiar
+    scene.add(trap);
+    shadow.scale.set(Math.max(.65,trap.userData.bodyW/2.4), Math.max(.65,trap.userData.bodyD/1.28), 1);
+    controls.target.set(0, trap.position.y, 0);
+  }
+
+  /* ---------- CONTROLES ---------- */
+  const controls=new OrbitControls(camera,renderer.domElement);
+  controls.enableZoom=false; controls.enablePan=false;
+  controls.enableDamping=true; controls.dampingFactor=0.06;
+  controls.rotateSpeed=0.9;
+  controls.minPolarAngle=0.85; controls.maxPolarAngle=1.55;
+  controls.autoRotateSpeed=0.75;
+  renderer.domElement.style.touchAction='pan-y';   // en táctil: swipe vertical = scroll, horizontal = rotar
+
+  let idleT, autoOK=true;
+  controls.addEventListener('start',()=>{ autoOK=false; clearTimeout(idleT); cursor.classList.add('drag'); });
+  controls.addEventListener('end',()=>{ cursor.classList.remove('drag');
+    clearTimeout(idleT); idleT=setTimeout(()=>autoOK=true,3000); });
+
+  /* modelo inicial + conexión con las flechas de producto */
+  setModel(PRODUCTS[current]);
+  swap3d = setModel;
+
+  /* ---------- DESARMADO POR SCROLL ---------- */
+  /* El hero queda fijo mientras se recorre .scroll-space: la tapa se levanta,
+     los puertos se separan, la carcasa se vuelve fantasma y aparece el interior. */
+  const spacerEl=document.getElementById('inicio');
+  let animP=0;
+  const heroTarget=()=>{ const d=spacerEl.offsetHeight-innerHeight; return d>0?Math.min(1,Math.max(0,scrollY/d)):0; };
+  const angLerp=(a,b,t)=>{ let d=(b-a)%(Math.PI*2); if(d>Math.PI)d-=Math.PI*2; if(d<-Math.PI)d+=Math.PI*2; return a+d*t; };
+
+  function applyDisassembly(){
+    const u=trap.userData;
+    const q=animP*animP*(3-2*animP);                 // suavizado del avance
+    u.lid.position.y=u.lidY+q*1.15; u.lid.rotation.z=-q*0.10;
+    u.portL.position.x=-u.portX-q*0.5;
+    u.portR.position.x= u.portX+q*0.5;
+    const ghost=q>0.005;
+    u.shellMat.transparent=ghost; u.shellMat.opacity=ghost?1-q*0.85:1;
+    u.fadeMats.forEach(m=>{ m.transparent=ghost; m.opacity=ghost?Math.max(0,1-q*1.6):1; });
+    u.interior.visible=q>0.03;
+    // el corte siempre mira a cámara mientras está desarmada
+    trap.rotation.y=angLerp(trap.rotation.y, q>0.02?controls.getAzimuthalAngle():0, 0.1);
+  }
+
+  /* ---------- RENDER LOOP ---------- */
+  function tick(){
+    if(trap){
+      if(trap.scale.x<1) trap.scale.setScalar(Math.min(1, trap.scale.x + (1-trap.scale.x)*0.14 + 0.004));
+      animP += (heroTarget()-animP)*0.12;
+      applyDisassembly();
+    }
+    controls.autoRotate = autoOK && !reduce && animP<0.03;
+    controls.update(); renderer.render(scene,camera); requestAnimationFrame(tick);
+  }
+  tick();
+
+  addEventListener('resize',()=>{
+    camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth,innerHeight);
+  });
+
+  /* mostrar cuando el primer frame ya está listo */
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    loader.classList.add('hide'); ready();
+  }));
+}
+
+/* ============ CURSOR PERSONALIZADO "GIRAR" ============ */
+if(!isTouch){
+  let cx=innerWidth/2, cy=innerHeight/2, tx=cx, ty=cy;
+  addEventListener('pointermove',e=>{
+    tx=e.clientX; ty=e.clientY;
+    // el cursor "Girar" solo vive sobre el lienzo 3D (no sobre UI ni contenido)
+    if(e.target===canvas){ cursor.classList.add('show'); stage.style.cursor='none'; }
+    else { cursor.classList.remove('show'); stage.style.cursor=''; }
+  });
+  (function follow(){                       // seguimiento con suavizado (lerp)
+    cx+=(tx-cx)*0.2; cy+=(ty-cy)*0.2;
+    cursor.style.left=cx+'px'; cursor.style.top=cy+'px';
+    requestAnimationFrame(follow);
+  })();
+  addEventListener('pointerdown',e=>{ if(e.target===canvas) cursor.classList.add('drag'); });
+  addEventListener('pointerup',()=>cursor.classList.remove('drag'));
+}
+</script>
+</body>
+</html>
