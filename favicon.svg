@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="EFICOR">
+  <title>EFICOR</title>
+  <rect width="120" height="120" rx="22" fill="#1E242A"/>
+  <g transform="translate(12,12) scale(0.8)">
+  <rect x="28" y="28" width="14" height="15" rx="2.5" fill="#8A939B" stroke="#EAF0F2" stroke-width="3.2"/>
+  <rect x="99" y="76" width="17" height="13" rx="2.5" fill="#8A939B" stroke="#EAF0F2" stroke-width="3.2"/>
+  <path d="M18,67 L102,67 L102,92 A9,9 0 0 1 93,101 L27,101 A9,9 0 0 1 18,92 Z" fill="#37C1E3" fill-opacity="0.85"/>
+  <line x1="22" y1="67" x2="98" y2="67" stroke="#EAF0F2" stroke-width="3" stroke-linecap="round"/>
+  <rect x="46" y="41" width="7" height="40" fill="#EAF0F2"/>
+  <rect x="70" y="59" width="7" height="42" fill="#EAF0F2"/>
+  <rect x="18" y="41" width="84" height="60" rx="9" fill="none" stroke="#EAF0F2" stroke-width="5.2"/>
+  </g>
+</svg>
