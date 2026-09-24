@@ -1,0 +1,66 @@
+# robots.txt - EFICOR
+# Auditoria y optimizacion AEO por FastWolf - 2026-09-23
+#
+# Content-Signal declara QUE puede hacer una IA con este contenido:
+#   search=yes    -> puede indexarlo y mostrarlo en resultados
+#   ai-input=yes  -> puede usarlo para responder preguntas citando la fuente
+#   ai-train=no   -> NO puede usarlo para entrenar modelos
+# Permitir ai-input es lo que hace que el negocio aparezca en las
+# respuestas de ChatGPT, Claude, Perplexity y Google AI.
+
+User-agent: *
+Content-Signal: search=yes,ai-input=yes,ai-train=no
+Allow: /
+
+# --- Buscadores tradicionales ---
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# --- Motores de respuesta con IA: acceso explicito ---
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+# --- Raspadores de entrenamiento masivo: bloqueados ---
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+Sitemap: https://eficor-web.vercel.app/sitemap.xml

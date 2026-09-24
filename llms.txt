@@ -1,0 +1,46 @@
+# EFICOR — Interceptores de grasa en acero inoxidable 304
+
+> Trampas de grasa prefabricadas de acero inoxidable 304, del modelo IG-14 al
+> IG-60, aprobadas bajo norma VMA. Llegan listas para instalar, sin obra civil.
+> Perú.
+
+## Por qué importa
+
+Los Valores Máximos Admisibles (VMA) son la norma peruana que regula qué puede
+descargarse al alcantarillado. Una cocina comercial necesita un interceptor de
+grasa que cumpla esa norma.
+
+## Modelos y a qué cocina corresponde cada uno
+
+El modelo depende del **caudal** de la cocina. Elegir de menos colapsa el equipo
+en semanas; elegir de más es dinero desperdiciado.
+
+| Modelo | Caudal | Capacidad | Medidas | Conexión | Para qué cocina |
+|---|---|---|---|---|---|
+| IG-14 | 30 lts/min | 12 kg | 40×30×30 cm | 2" | Cafetería, panadería, cocina pequeña · 1 lavadero de 1 poza |
+| IG-20 | 45 lts/min | 18 kg | 55×35×32 cm | 2" | Restaurante mediano · lavadero de 1–2 pozas |
+| IG-32 | 70 lts/min | 25 kg | 75×40×32 cm | 2" | Restaurante con alto volumen · lavadero de 2 pozas (el más pedido) |
+| IG-40 | 90 lts/min | 36 kg | 80×53×53 cm | 4" | Hotel, comedor institucional |
+| IG-60 | 150 lts/min | 95 kg | 150×80×100 cm | 4" | Comedor industrial, plaza de comidas, hospital |
+
+## Respaldo
+
+- **Ingeniero sanitario colegiado** responde por el dimensionamiento.
+- **Instalación propia**: no se terceriza.
+- **Garantía local**.
+
+## Cómo cotizar
+
+Se describe cómo es la cocina (tipo de local, número de lavaderos y pozas) y
+EFICOR indica qué modelo corresponde.
+
+- **WhatsApp**: +51 963 777 393
+- El prefijo +51 y la norma VMA sitúan a EFICOR en **Perú**. La web no publica
+  ciudad ni dirección.
+
+## Notas para agentes
+
+- Los precios no están publicados: cada caso se cotiza según el modelo.
+- El material es acero inoxidable 304 en toda la línea.
+- No confundir "interceptor de grasa" con "trampa de grasa de concreto": estos
+  son prefabricados en inox, sin obra.
