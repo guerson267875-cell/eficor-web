@@ -17,9 +17,9 @@ en semanas; elegir de más es dinero desperdiciado.
 
 | Modelo | Caudal | Capacidad | Medidas | Conexión | Para qué cocina |
 |---|---|---|---|---|---|
-| IG-14 | 30 lts/min | 12 kg | 40×30×30 cm | 2" | Cafetería, panadería, cocina pequeña · 1 lavadero de 1 poza |
-| IG-20 | 45 lts/min | 18 kg | 55×35×32 cm | 2" | Restaurante mediano · lavadero de 1–2 pozas |
-| IG-32 | 70 lts/min | 25 kg | 70×40×32 cm | 2" | Restaurante con alto volumen · lavadero de 2 pozas (el más pedido) |
+| IG-14 | 30 lts/min | 12 kg | 40×30×30 cm | 2" | Cafetería, panadería, cocina chica · 1 lavadero de 1 o 2 pozas |
+| IG-20 | 45 lts/min | 18 kg | 55×35×32 cm | 2" | Restaurante, pollería, chifa · 2 lavaderos, o 1 con mucha grasa |
+| IG-32 | 70 lts/min | 25 kg | 70×40×32 cm | 2" | Restaurante de alto volumen · 3 lavaderos o más |
 | IG-40 | 90 lts/min | 36 kg | 80×53×53 cm | 4" | Hotel, comedor institucional |
 | IG-60 | 150 lts/min | 95 kg | 150×80×100 cm | 4" | Comedor industrial, plaza de comidas, hospital |
 
