@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
 <title>Cotizador · EFICOR</title>
-<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -62,7 +62,7 @@ textarea{min-height:70px;resize:vertical}
 </head>
 <body>
 <header>
-  <img src="logo-eficor.png" alt="EFICOR" width="121" height="34" />
+  <img src="/cotizador/logo-eficor.png" alt="EFICOR" width="121" height="34" />
   <div class="tag"><b>Cotizador</b>Uso interno</div>
 </header>
 
@@ -143,9 +143,9 @@ textarea{min-height:70px;resize:vertical}
   <button type="button" class="principal" id="enviar">Enviar PDF por WhatsApp</button>
 </div>
 
-<script src="jspdf.umd.min.js"></script>
-<script src="precios.js"></script>
-<script src="pdf.js"></script>
+<script src="/cotizador/jspdf.umd.min.js"></script>
+<script src="/cotizador/precios.js"></script>
+<script src="/cotizador/pdf.js"></script>
 <script>
 (function () {
   'use strict';
@@ -154,7 +154,7 @@ textarea{min-height:70px;resize:vertical}
   var logo = null;
 
   // Logo como dataURL para el PDF (si falla, el PDF usa el nombre en texto)
-  fetch('logo-eficor.png').then(function (r) { return r.blob(); }).then(function (b) {
+  fetch('/cotizador/logo-eficor.png').then(function (r) { return r.blob(); }).then(function (b) {
     var fr = new FileReader(); fr.onload = function () { logo = fr.result; }; fr.readAsDataURL(b);
   }).catch(function () {});
 
